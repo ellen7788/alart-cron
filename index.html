@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>目と体の休憩タイマー</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Eye & Movement Breaks</p>
+          <h1 id="app-title">目と体の休憩タイマー</h1>
+          <p class="summary">20分ごとに20秒、6m先を見る通知。30分ごとに2分30秒、立つ・歩く通知。</p>
+        </div>
+        <div class="status-panel" aria-live="polite">
+          <span id="session-state" class="state-dot">停止中</span>
+          <strong id="next-label">開始待ち</strong>
+          <span id="next-countdown">--:--</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="タイマー操作">
+        <button id="start-button" type="button">開始</button>
+        <button id="pause-button" type="button" disabled>一時停止</button>
+        <button id="reset-button" type="button">リセット</button>
+        <button id="notify-button" type="button">通知を許可</button>
+      </section>
+
+      <section id="active-break" class="active-break hidden" aria-live="assertive">
+        <div>
+          <p id="active-type" class="eyebrow">Break</p>
+          <h2 id="active-title">休憩時間です</h2>
+          <p id="active-body"></p>
+        </div>
+        <strong id="active-countdown">0:00</strong>
+        <button id="complete-button" type="button">完了</button>
+      </section>
+
+      <section class="grid" aria-label="休憩スケジュール">
+        <article class="break-card">
+          <span class="metric">20分ごと</span>
+          <h2>20-20-20</h2>
+          <p>20秒間、20フィート相当の約6m先へ視線を移します。</p>
+        </article>
+        <article class="break-card">
+          <span class="metric">30分ごと</span>
+          <h2>起立 / 散歩</h2>
+          <p>2分30秒、立つ・伸びる・少し歩く時間を取ります。</p>
+        </article>
+      </section>
+
+      <section class="schedule" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">次の通知</h2>
+        <ol id="upcoming-list"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
